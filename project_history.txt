@@ -1,0 +1,126 @@
+    1  nmcli device statu
+    2  nmcli connection show
+    3  nmcli connection show
+    4  sudo nmcli connection modify "Wired connection 1"     ipv4.method manual     ipv4.addresses 192.168.1.100/24     ipv4.gateway 192.168.1.1     ipv4.dns "8.8.8.8"
+    5  sudo nmcli connection modify "Wired connection 1" ipv4.method manual     ipv4.addresses 192.168.1.100/24     ipv4.gateway 192.168.1.1     ipv4.dns "8.8.8.8"
+    6  sudo nmcli connection modify "Wired connection 1"     ipv4.method manual     ipv4.addresses 192.168.1.100/24     ipv4.gateway 192.168.1.1     ipv4.dns "8.8.8.8"
+    7  sudo nmcli connection modify "Wired connection 1"     ipv4.method manual     ipv4.addresses 192.168.1.100/24     ipv4.gateway 192.168.1.1     ipv4.dns "8.8.8.8"
+    8  sudo nmcli connection down "Wired connection 1"
+    9  sudo nmcli connection up "Wired connection 1"
+   10  ip addr show
+   11  ip route
+   12  nmcli device show eth0
+   13  nmcli device show enp0s3
+   14  sudo hostnamectl set-hostname mephi-2026.domain.local
+   15  hostnamectl
+   16  hostname
+   17  ip route
+   18  ping -c 4 8.8.8.8 > /tmp/network_check.txt
+   19  ping -c 4 192.168.1.1 >> /tmp/network_check.txt
+   20  cat /tmp/network_check.txt
+   21  ip route
+   22  ping -c 4 192.168.1.1
+   23  ping -c 4 8.8.8.8
+   24  sudo dnf install -y nginx tcpdump libcap-ng-utils
+   25  sudo nmcli connection modify "Wired connection 1"     ipv4.method manual     ipv4.addresses 192.168.1.100/24     ipv4.gateway 192.168.1.1     ipv4.dns "8.8.8.8"
+   26  sudo nmcli connection down "Wired connection 1"
+   27  sudo nmcli connection up "Wired connection 1"
+   28  sudo nmcli connection modify "Wired connection 1"     ipv4.method manual     ipv4.addresses 192.168.1.100/24     ipv4.gateway 192.168.1.1     ipv4.dns "8.8.8.8"
+   29  sudo nmcli connection down "Wired connection 1"
+   30  sudo nmcli connection up "Wired connection 1"
+   31  ip addr show
+   32  ip route
+   33  nmcli device show enp0s3
+   34  ping -c 4 192.168.1.1
+   35  ping -c 4 8.8.8.8
+   36  [200~ip route
+   37  ip route
+   38  ping -c 4 192.168.1.1
+   39  ping -c 4 8.8.8.8
+   40  ip addr
+   41  nmcli device status
+   42  sudo nmcli connection add type ethernet ifname enp0s8 con-name nat-dhcp ipv4.method auto
+   43  sudo nmcli connection up nat-dhcp
+   44  ip route
+   45  ping -c 4 8.8.8.8
+   46  ping -c 4 mirrors.fedoraproject.org
+   47  sudo dnf install -y nginx tcpdump libcap-ng-utils
+   48  rpm -q nginx tcpdump libcap-ng-utils
+   49  which tcpdump getcap setcap nginx
+   50  sudo dnf download --destdir=/tmp tcpdump
+   51  ls -1 /tmp/tcpdump-*.rpm
+   52  sudo rpm -Uvh --replacepkgs /tmp/tcpdump-*.rpm
+   53  rpm -q tcpdump
+   54  lsblk
+   55  sudo parted -s /dev/sdb mklabel gpt
+   56  sudo parted -s /dev/sdb mkpart primary ext4 1MiB 100%
+   57  sudo mkfs.ext4 -L MEPHI_DATA /dev/sdb1
+   58  sudo mkdir -p /data/mephi-web
+   59  echo 'LABEL=MEPHI_DATA /data/mephi-web ext4 defaults 0 2' | sudo tee -a /etc/fstab
+   60  sudo mount -a
+   61  sudo systemctl daemon-reload
+   62  sudo mount -a
+   63  lsblk -f
+   64  mount | grep /data/mephi-web
+   65  cat /etc/fstab
+   66  sudo systemctl enable --now nginx
+   67  sudo systemctl status nginx
+   68  journalctl -u nginx --since "5 minutes ago" > /tmp/nginx_recent_logs.txt
+   69  cat /tmp/nginx_recent_logs.txt
+   70  sudo groupadd mephi-devs
+   71  sudo useradd -m -G mephi-devs mephi-admin
+   72  echo 'mephi-admin:P@ssw0rd2026' | sudo chpasswd
+   73  sudo chown mephi-admin:mephi-devs /data/mephi-web
+   74  ~sudo chown mephi-admin:mephi-devs /data/mephi-web
+   75  sudo chown mephi-admin:mephi-devs /data/mephi-web
+   76  sudo chmod 2775 /data/mephi-web
+   77  id mephi-admin
+   78  ls -ld /data/mephi-web
+   79  getent group mephi-devs
+   80  getenforce
+   81  sudo setenforce 1
+   82  getenforce
+   83  sudo semanage fcontext -a -t httpd_sys_content_t "/data/mephi-web(/.*)?"
+   84  sudo restorecon -Rv /data/mephi-web
+   85  ls -Zd /data/mephi-web
+   86  ls -Z /data/mephi-web
+   87  echo 'MEPHI nginx OK' | sudo tee /data/mephi-web/index.html
+   88  sudo cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf.bak
+   89  sudo sed -i 's#root \+/usr/share/nginx/html;#root /data/mephi-web;#' /etc/nginx/nginx.conf
+   90  sudo nginx -t
+   91  sudo systemctl reload nginx
+   92  sudo chmod u-s /usr/bin/tcpdump
+   93  sudo setcap cap_net_raw,cap_net_admin+ep /usr/bin/tcpdump
+   94  getcap /usr/bin/tcpdump
+   95  sudo -u mephi-admin /usr/bin/tcpdump --help
+   96  $ sudo -u mephi-admin tcpdump --help
+   97   sudo -u mephi-admin tcpdump --help
+   98  echo 'root' | sudo tee /etc/security/denied_users > /dev/null
+   99  sudo chown root:root /etc/security/denied_users
+  100  sudo chmod 600 /etc/security/denied_users
+  101  sudo cp /etc/pam.d/login /etc/pam.d/login.bak
+  102  sudo cp /etc/pam.d/sshd  /etc/pam.d/sshd.bak
+  103  sudo sed -i '1a auth required pam_listfile.so item=user sense=deny file=/etc/security/denied_users onerr=fail' /etc/pam.d/login
+  104  sudo sed -i '1a auth required pam_listfile.so item=user sense=deny file=/etc/security/denied_users onerr=fail' /etc/pam.d/sshd
+  105  grep pam_listfile /etc/pam.d/login /etc/pam.d/sshd
+  106  ls -l /etc/security/denied_users
+  107  cat /etc/security/denied_users
+  108  sudo cat /etc/security/denied_users
+  109  sudo -u mephi-admin bash -c "echo 'Hello from Student: M255958' > /data/mephi-web/index.html"
+  110  cat /data/mephi-web/index.html
+  111  ls -l /data/mephi-web/index.html
+  112  sudo chown mephi-admin:mephi-devs /data/mephi-web/index.html
+  113  sudo -u mephi-admin bash -c "echo 'Hello from Student: M255958' > /data/mephi-web/index.html"
+  114  cat /data/mephi-web/index.html
+  115  sudo chown mephi-admin:mephi-devs /data/mephi-web/index.html
+  116  sudo -u mephi-admin bash -c "echo 'Hello from Student: M255958' > /data/mephi-web/index.html"
+  117  sudo nginx -t
+  118  sudo systemctl reload nginx
+  119  sudo firewall-cmd --permanent --add-service=http
+  120  sudo firewall-cmd --reload
+  121  curl http://localhost
+  122  curl http://192.168.1.100
+  123  sudo ss -tlnp | grep ':80'
+  124  curl http://localhost
+  125  curl http://192.168.1.100
+  126  history > ~/project_history.txt
